@@ -1,0 +1,303 @@
+/* =========================================
+   HERO INMERSIVO
+   ========================================= */
+.hero {
+  position: relative;
+  height: 80vh;
+  min-height: 500px;
+  background-image: url('../img/mesa-hero.jfif');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(20, 14, 10, 0.35) 0%, rgba(20, 14, 10, 0.7) 100%);
+  z-index: 1;
+}
+
+.hero-contenido {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--crema-claro);
+  max-width: 800px;
+}
+
+.hero-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--dorado);
+  text-shadow: 2px 2px 0px rgba(44, 30, 22, 0.8),
+               4px 4px 15px rgba(0, 0, 0, 0.5);
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.hero-subtitulo {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--crema-papel);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  margin-bottom: 40px;
+}
+
+.hero-botones {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn-hero-carta,
+.btn-hero-reserva {
+  padding: 14px 28px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-hero-carta {
+  background-color: var(--dorado);
+  color: var(--nogal);
+  border: 1px solid var(--dorado);
+}
+
+.btn-hero-carta:hover {
+  background-color: #ebd185;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.btn-hero-reserva {
+  background-color: var(--borravino);
+  color: var(--crema-claro);
+  border: 1px solid var(--dorado);
+}
+
+.btn-hero-reserva:hover {
+  background-color: var(--borravino-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================
+   SECCIÓN DEL TANTEADOR
+   ========================================= */
+.seccion-tanteador {
+  padding: 80px 0;
+  display: flex;
+  justify-content: center;
+  background-color: transparent;
+}
+
+.tanteador-anotador {
+  position: relative;
+  background-color: #faf6f0;
+  padding: 45px 50px;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08),
+              0 1px 3px rgba(0, 0, 0, 0.04);
+  max-width: 850px;
+  width: 100%;
+  margin: 0 auto;
+  border: 1px solid rgba(44, 30, 22, 0.08);
+  background-image: linear-gradient(rgba(44, 30, 22, 0.03) 1px, transparent 1px);
+  background-size: 100% 28px;
+  transform: rotate(-1deg);
+}
+
+.cinta-pegamento-top {
+  position: absolute;
+  top: -20px;
+  left: 45%;
+  width: 100px;
+  height: 35px;
+  background-color: rgba(220, 210, 180, 0.45);
+  transform: rotate(-3deg);
+  border-left: 1px dashed rgba(0, 0, 0, 0.05);
+  border-right: 1px dashed rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.tanteador-titulo {
+  font-family: var(--fuente-mano);
+  font-size: 3.5rem;
+  color: var(--borravino);
+  text-align: center;
+  margin-bottom: 25px;
+  line-height: 1;
+}
+
+.grilla-tanteador {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  position: relative;
+}
+
+.grilla-tanteador::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background-color: rgba(44, 30, 22, 0.15);
+  transform: translateX(-50%);
+}
+
+.tanteador-columna h3 {
+  font-family: var(--fuente-mano);
+  font-size: 2.2rem;
+  text-align: center;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+  color: var(--verde-pano);
+  border-bottom: 2px solid rgba(27, 59, 43, 0.15);
+  padding-bottom: 5px;
+}
+
+.tanteador-item {
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+.mano-lbl {
+  font-family: var(--fuente-mano);
+  font-size: 1.5rem;
+  color: var(--borravino);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.tanteador-item p {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--nogal);
+}
+
+.tanteador-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: var(--fuente-mano);
+  font-size: 1.3rem;
+  color: var(--verde-pano);
+  font-weight: bold;
+  border-bottom: 1px dashed var(--verde-pano);
+  transition: color 0.15s ease;
+}
+
+.tanteador-link:hover {
+  color: var(--borravino);
+  border-bottom-color: var(--borravino);
+}
+
+.btn-tanteador-wa {
+  background-color: var(--verde-pano);
+  color: var(--crema-claro);
+  border-bottom: none;
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  margin-top: 10px;
+}
+
+.btn-tanteador-wa:hover {
+  background-color: var(--verde-oscuro);
+  color: var(--dorado);
+}
+
+.tel-link {
+  font-size: 1.2rem !important;
+  font-weight: 700 !important;
+  color: var(--verde-pano) !important;
+}
+
+.tanteador-item.destacada {
+  background-color: rgba(197, 155, 67, 0.08);
+  padding: 15px;
+  border-radius: 4px;
+  border: 1px dashed var(--dorado);
+}
+
+.tanteador-item.destacada p {
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+/* FÓSFOROS DE TRUCO */
+.fosforos-decorativos {
+  position: relative;
+  width: 55px;
+  height: 55px;
+  margin-top: 15px;
+}
+
+.fosforo {
+  position: absolute;
+  background-color: #b05c3c;
+  border-radius: 2px;
+}
+
+.fosforo::after {
+  content: '';
+  position: absolute;
+  background-color: #7c1d24;
+  border-radius: 50%;
+}
+
+.fosforo.vertical { left: 5px; top: 5px; width: 4px; height: 45px; }
+.fosforo.vertical::after { top: -2px; left: -1px; width: 6px; height: 6px; }
+
+.fosforo.horizontal { left: 5px; top: 5px; width: 45px; height: 4px; }
+.fosforo.horizontal::after { top: -1px; right: -2px; width: 6px; height: 6px; }
+
+.fosforo.vertical-derecha { right: 5px; top: 5px; width: 4px; height: 45px; }
+.fosforo.vertical-derecha::after { bottom: -2px; left: -1px; width: 6px; height: 6px; }
+
+.fosforo.horizontal-abajo { left: 5px; bottom: 5px; width: 45px; height: 4px; }
+.fosforo.horizontal-abajo::after { top: -1px; left: -2px; width: 6px; height: 6px; }
+
+.fosforo.diagonal {
+  left: 8px; top: 8px; width: 4px; height: 55px;
+  transform: rotate(-45deg);
+  transform-origin: top left;
+}
+.fosforo.diagonal::after { bottom: -2px; left: -1px; width: 6px; height: 6px; }
+
+@media (max-width: 768px) {
+  .hero {
+    height: 65vh;
+  }
+
+  .tanteador-anotador {
+    padding: 30px 20px;
+    transform: none;
+  }
+
+  .grilla-tanteador {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .grilla-tanteador::after {
+    display: none;
+  }
+}

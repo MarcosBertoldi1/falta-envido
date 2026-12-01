@@ -1,0 +1,277 @@
+/* =========================================
+   ESTILOS PÁGINA NOSOTROS
+   ========================================= */
+.pagina-nosotros {
+  padding: 60px 0 90px;
+}
+
+/* Encabezado */
+.nosotros-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 60px;
+}
+
+.nosotros-epigrafe {
+  font-family: var(--fuente-mano);
+  font-size: 1.7rem;
+  color: var(--borravino);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ornamento-linea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 8px auto;
+  max-width: 440px;
+}
+
+.ornamento-linea span {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #8c6a4a, transparent);
+}
+
+.ornamento-rombo {
+  font-style: normal;
+  color: #8c6a4a;
+  font-size: 0.9rem;
+}
+
+.nosotros-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--nogal);
+  text-transform: uppercase;
+  margin: 6px 0;
+}
+
+.nosotros-intro {
+  font-family: var(--fuente-titulo);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--nogal-suave);
+  margin-top: 14px;
+}
+
+/* Grilla Historia (Foto + Relato) */
+.historia-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 50px;
+  align-items: center;
+  margin-bottom: 80px;
+}
+
+.historia-marco {
+  position: relative;
+  background-color: var(--crema-claro);
+  padding: 16px 16px 22px;
+  border: 1.5px solid #bfa78a;
+  border-radius: 3px;
+  box-shadow: 0 12px 28px rgba(44, 30, 22, 0.12);
+  transform: rotate(-1.5deg);
+}
+
+.cinta-foto {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+  width: 95px;
+  height: 28px;
+  background-color: rgba(215, 200, 165, 0.6);
+  border-left: 1px dashed rgba(44, 30, 22, 0.15);
+  border-right: 1px dashed rgba(44, 30, 22, 0.15);
+}
+
+.historia-marco img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  display: block;
+  border: 1px solid #cbb699;
+}
+
+.pie-foto {
+  display: block;
+  font-family: var(--fuente-mano);
+  font-size: 1.45rem;
+  color: var(--nogal-suave);
+  text-align: center;
+  margin-top: 12px;
+}
+
+.historia-texto h2 {
+  font-family: var(--fuente-titulo);
+  font-size: 2.1rem;
+  color: var(--verde-pano);
+  margin-bottom: 18px;
+  line-height: 1.2;
+}
+
+.historia-texto p {
+  font-size: 1.02rem;
+  color: var(--nogal);
+  margin-bottom: 16px;
+  line-height: 1.75;
+}
+
+.cita-bodegon {
+  margin-top: 24px;
+  padding: 18px 22px;
+  background-color: var(--crema-claro);
+  border-left: 4px solid var(--borravino);
+  font-family: var(--fuente-titulo);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--nogal);
+  box-shadow: 0 3px 10px rgba(44, 30, 22, 0.05);
+}
+
+/* Pilares de la Casa */
+.pilares-seccion {
+  margin-bottom: 75px;
+}
+
+.pilares-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.pilares-header h2 {
+  font-family: var(--fuente-titulo);
+  font-size: 2rem;
+  color: var(--nogal);
+  margin-bottom: 4px;
+}
+
+.pilares-header span {
+  font-family: var(--fuente-mano);
+  font-size: 1.6rem;
+  color: var(--borravino);
+}
+
+.pilares-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.pilar-card {
+  background-color: #fbf7ee;
+  border: 1.5px solid #bfa78a;
+  outline: 1px solid #dfd0b8;
+  outline-offset: -6px;
+  padding: 28px 24px;
+  border-radius: 3px;
+  box-shadow: 0 4px 12px rgba(44, 30, 22, 0.06);
+}
+
+.pilar-numero {
+  font-family: var(--fuente-mano);
+  font-size: 1.5rem;
+  color: var(--borravino);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.pilar-card h3 {
+  font-family: var(--fuente-titulo);
+  font-size: 1.35rem;
+  color: var(--verde-pano);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dotted #cbb699;
+}
+
+.pilar-card p {
+  font-size: 0.95rem;
+  color: var(--nogal-suave);
+  line-height: 1.6;
+}
+
+/* Bloque CTA final */
+.nosotros-cta {
+  text-align: center;
+  background-color: var(--verde-pano);
+  color: var(--crema-claro);
+  padding: 48px 28px;
+  border-radius: 4px;
+  border: 2px solid var(--dorado);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.nosotros-cta h2 {
+  font-family: var(--fuente-titulo);
+  font-size: 2rem;
+  color: var(--dorado);
+  margin-bottom: 10px;
+}
+
+.nosotros-cta p {
+  font-size: 1.05rem;
+  color: var(--crema-papel);
+  margin-bottom: 26px;
+}
+
+.nosotros-cta-botones {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-secundario,
+.btn-primario-grande {
+  padding: 13px 26px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-secundario {
+  background-color: var(--dorado);
+  color: var(--nogal);
+  border: 1px solid var(--dorado);
+}
+
+.btn-secundario:hover {
+  background-color: #ebd185;
+  transform: translateY(-2px);
+}
+
+.btn-primario-grande {
+  background-color: var(--borravino);
+  color: var(--crema-claro);
+  border: 1px solid var(--dorado);
+}
+
+.btn-primario-grande:hover {
+  background-color: var(--borravino-hover);
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .historia-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .historia-marco {
+    transform: none;
+  }
+
+  .pilares-grid {
+    grid-template-columns: 1fr;
+  }
+}

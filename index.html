@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Falta Envido — Bodegón de Barrio</title>
+
+  <!-- Tipografías de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <header class="navbar">
+    <div class="contenedor navbar-contenido">
+      
+      <a href="index.html" class="logo">
+        <!-- Ícono minimalista de Espada -->
+        <svg class="logo-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L14 14H10L12 2Z" fill="currentColor"/>
+          <path d="M7 15H17"/>
+          <path d="M12 15V21"/>
+          <circle cx="12" cy="21" r="1.2" fill="currentColor"/>
+        </svg>
+        <span class="logo-texto">Falta Envido</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="activo">Inicio</a></li>
+          <li><a href="carta.html">La Carta</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="#tanteador" class="btn-primario">Quiero Mesa</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+    
+    <!-- 1. HERO INMERSIVO -->
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="contenedor hero-contenido">
+        <h1 class="hero-titulo">Falta Envido</h1>
+        <p class="hero-subtitulo">Bodegón de Barrio, Vermú y el Clásico Juego Argentino</p>
+        <div class="hero-botones">
+          <a href="carta.html" class="btn-hero-carta">Ver la Carta</a>
+          <a href="#tanteador" class="btn-hero-reserva">Cantar Mesa (Reservar)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SECCIÓN DEL TANTEADOR -->
+    <section class="seccion-tanteador" id="tanteador">
+      <div class="contenedor">
+        
+        <div class="tanteador-anotador">
+          <div class="cinta-pegamento-top"></div>
+          
+          <h2 class="tanteador-titulo">El Tanteador</h2>
+          
+          <div class="grilla-tanteador">
+            <!-- Columna izquierda (MALAS) -->
+            <div class="tanteador-columna malas">
+              <h3>MALAS</h3>
+              
+              <div class="tanteador-item">
+                <span class="mano-lbl">DIRECCIÓN:</span>
+                <p>Defensa 1000, San Telmo, CABA</p>
+                <a href="https://maps.google.com" target="_blank" class="tanteador-link">¿Cómo llegar? ➔</a>
+              </div>
+              
+              <div class="tanteador-item">
+                <span class="mano-lbl">HORARIOS:</span>
+                <p>Martes a Sábados: 12:00 a 16:00 hs / 20:00 a 00:00 hs</p>
+                <p>Domingos: 12:00 a 17:00 hs</p>
+              </div>
+            </div>
+            
+            <!-- Columna derecha (BUENAS) -->
+            <div class="tanteador-columna buenas">
+              <h3>BUENAS</h3>
+              
+              <div class="tanteador-item">
+                <span class="mano-lbl">RESERVAS & CONTACTO:</span>
+                <p class="tel-link">+54 9 11 1234 5678</p>
+                <p>O escribinos por WhatsApp</p>
+                <a href="https://wa.me/5491112345678" target="_blank" class="tanteador-link btn-tanteador-wa">Reservar por WhatsApp ➔</a>
+              </div>
+              
+              <div class="tanteador-item destacada">
+                <span class="mano-lbl">LA REGLA DE LA CASA:</span>
+                <p>"Acá se viene a comer bien, tomar vermú y, si hay ganas, cantar un buen truco."</p>
+                <div class="fosforos-decorativos" aria-label="5 puntos">
+                  <span class="fosforo vertical"></span>
+                  <span class="fosforo horizontal"></span>
+                  <span class="fosforo vertical-derecha"></span>
+                  <span class="fosforo horizontal-abajo"></span>
+                  <span class="fosforo diagonal"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="cinta-pegamento-bottom"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer-grid">
+        <div class="footer-marca">
+          <span class="logo-texto">Falta Envido</span>
+          <p>Bodegón de Barrio • Defensa 1000, San Telmo.</p>
+        </div>
+        <div class="footer-palos" aria-hidden="true">⚔️ 🏆 🪙 🪵</div>
+      </div>
+      <p class="footer-copy">&copy; 2026 Falta Envido — Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript Global -->
+  <script src="js/global.js"></script>
+</body>
+</html>
