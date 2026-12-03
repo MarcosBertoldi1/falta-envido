@@ -1,0 +1,334 @@
+/* =========================================
+   ESTILOS PÁGINA DE RESERVAS
+   ========================================= */
+.pagina-reservas {
+  padding: 55px 0 90px;
+}
+
+/* Encabezado */
+.reservas-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 50px;
+}
+
+.reservas-epigrafe {
+  font-family: var(--fuente-mano);
+  font-size: 1.7rem;
+  color: var(--borravino);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ornamento-linea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 8px auto;
+  max-width: 440px;
+}
+
+.ornamento-linea span {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #8c6a4a, transparent);
+}
+
+.ornamento-rombo {
+  font-style: normal;
+  color: #8c6a4a;
+  font-size: 0.9rem;
+}
+
+.reservas-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--nogal);
+  text-transform: uppercase;
+  margin: 6px 0;
+}
+
+.reservas-intro {
+  font-family: var(--fuente-titulo);
+  font-style: italic;
+  font-size: 1.08rem;
+  color: var(--nogal-suave);
+  margin-top: 14px;
+}
+
+/* Grilla 2 columnas */
+.reservas-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* Talonario / Formulario */
+.talonario-card {
+  background-color: #fbf7ee;
+  border: 1.5px solid #bfa78a;
+  outline: 1px solid #dfd0b8;
+  outline-offset: -7px;
+  padding: 36px 34px;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(44, 30, 22, 0.08);
+}
+
+.talonario-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 2px double #cbb699;
+  padding-bottom: 14px;
+  margin-bottom: 26px;
+}
+
+.talonario-encabezado h2 {
+  font-family: var(--fuente-titulo);
+  font-size: 1.75rem;
+  color: var(--verde-pano);
+}
+
+.talonario-numero {
+  font-family: var(--fuente-mano);
+  font-size: 1.45rem;
+  color: var(--borravino);
+  font-weight: 700;
+}
+
+.form-reserva {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.campos-dobles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo-grupo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--nogal);
+}
+
+.campo-grupo input,
+.campo-grupo select,
+.campo-grupo textarea {
+  width: 100%;
+  padding: 11px 14px;
+  background-color: var(--crema-claro);
+  border: 1px solid #bfa78a;
+  border-radius: 3px;
+  font-family: var(--fuente-texto);
+  font-size: 0.95rem;
+  color: var(--nogal);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.campo-grupo input:focus,
+.campo-grupo select:focus,
+.campo-grupo textarea:focus {
+  outline: none;
+  border-color: var(--verde-pano);
+  box-shadow: 0 0 0 3px rgba(27, 59, 43, 0.12);
+}
+
+/* Aviso dinámico por día */
+.aviso-dia {
+  padding: 12px 14px;
+  border-radius: 3px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  background-color: #fdf2f2;
+  border: 1px solid #d99b9b;
+  color: var(--borravino);
+  font-weight: 500;
+}
+
+.aviso-dia.info {
+  background-color: #eef5f0;
+  border-color: #a8c7b4;
+  color: var(--verde-pano);
+}
+
+/* Botón principal de envío */
+.btn-enviar-reserva {
+  margin-top: 8px;
+  padding: 15px 24px;
+  background-color: var(--borravino);
+  color: var(--crema-claro);
+  border: 1.5px solid var(--dorado);
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-enviar-reserva:hover:not(:disabled) {
+  background-color: var(--borravino-hover);
+  transform: translateY(-2px);
+}
+
+.btn-enviar-reserva:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Resumen post-envío */
+.resumen-reserva {
+  margin-top: 24px;
+  padding: 20px;
+  background-color: #eef5f0;
+  border: 1.5px dashed var(--verde-pano);
+  border-radius: 4px;
+}
+
+.resumen-reserva h3 {
+  font-family: var(--fuente-titulo);
+  color: var(--verde-pano);
+  margin-bottom: 6px;
+}
+
+.resumen-reserva p {
+  font-size: 0.92rem;
+  color: var(--nogal-suave);
+  margin-bottom: 12px;
+}
+
+.detalle-resumen {
+  background-color: var(--crema-claro);
+  padding: 12px 14px;
+  border-radius: 3px;
+  border: 1px solid #cbb699;
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+
+.btn-wa-respaldo {
+  display: inline-block;
+  padding: 10px 18px;
+  background-color: var(--verde-pano);
+  color: var(--crema-claro);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Columna derecha: tarjetas informativas */
+.info-bodegon-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.info-card {
+  background-color: #fbf7ee;
+  border: 1.5px solid #bfa78a;
+  padding: 24px;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(44, 30, 22, 0.06);
+}
+
+.info-card h3 {
+  font-family: var(--fuente-titulo);
+  font-size: 1.35rem;
+  color: var(--verde-pano);
+  border-bottom: 1px dotted #cbb699;
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+}
+
+.lista-horarios {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.93rem;
+}
+
+.lista-horarios li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lista-horarios .dia-cerrado strong {
+  color: var(--borravino);
+}
+
+.lista-reglas {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.93rem;
+  color: var(--nogal-suave);
+}
+
+.direccion-texto {
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--nogal);
+}
+
+.mapa-contenedor {
+  width: 100%;
+  height: 210px;
+  border: 1px solid #bfa78a;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.mapa-contenedor iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.link-mapa {
+  display: inline-block;
+  font-family: var(--fuente-mano);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--borravino);
+  border-bottom: 1px dashed var(--borravino);
+}
+
+/* Responsive */
+@media (max-width: 880px) {
+  .reservas-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .talonario-card {
+    padding: 24px 18px;
+    outline: none;
+  }
+
+  .campos-dobles {
+    grid-template-columns: 1fr;
+  }
+}

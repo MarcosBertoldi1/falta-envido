@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración — Falta Envido</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <header class="navbar">
+    <div class="contenedor navbar-contenido">
+      <a href="index.html" class="logo">
+        <svg class="logo-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L14 14H10L12 2Z" fill="currentColor"/>
+          <path d="M7 15H17"/>
+          <path d="M12 15V21"/>
+          <circle cx="12" cy="21" r="1.2" fill="currentColor"/>
+        </svg>
+        <span class="logo-texto">Falta Envido • Admin</span>
+      </a>
+
+      <div class="admin-nav-acciones">
+        <a href="index.html" class="link-volver">Ver sitio público</a>
+        <button id="btnCerrarSesion" class="btn-primario" hidden>Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pagina-admin">
+    <div class="contenedor">
+
+      <!-- VISTA 1: LOGIN -->
+      <section id="vistaLogin" class="login-box">
+        <span class="admin-epigrafe">Acceso Restringido</span>
+        <h1>Panel del Bodegón</h1>
+        <p>Ingresá con el usuario administrador para gestionar reservas y platos de la carta.</p>
+
+        <form id="formLogin" class="admin-form">
+          <div class="campo-grupo">
+            <label for="loginEmail">Correo electrónico</label>
+            <input type="email" id="loginEmail" required placeholder="admin@faltaenvido.com">
+          </div>
+          <div class="campo-grupo">
+            <label for="loginPassword">Contraseña</label>
+            <input type="password" id="loginPassword" required placeholder="••••••••">
+          </div>
+          <p id="loginError" class="mensaje-error" hidden></p>
+          <button type="submit" class="btn-admin-principal">Entrar al Panel</button>
+        </form>
+      </section>
+
+      <!-- VISTA 2: DASHBOARD PRIVADO -->
+      <section id="vistaPanel" hidden>
+        <!-- Pestañas -->
+        <div class="admin-tabs">
+          <button class="tab-btn activo" data-tab="reservas">Reservas Recibidas <span id="badgePendientes" class="badge-contador">0</span></button>
+          <button class="tab-btn" data-tab="carta">Gestión de La Carta</button>
+        </div>
+
+        <!-- PESTAÑA RESERVAS -->
+        <div id="tabReservas" class="tab-contenido">
+          <div class="panel-barra-superior">
+            <h2>Tanteador de Reservas</h2>
+            <div class="filtros-reservas">
+              <input type="date" id="filtroFechaReserva" title="Filtrar por fecha">
+              <select id="filtroEstadoReserva">
+                <option value="todos">Todos los estados</option>
+                <option value="Pendiente">Pendientes</option>
+                <option value="Confirmada">Confirmadas</option>
+                <option value="Cancelada">Canceladas</option>
+              </select>
+              <button id="btnLimpiarFiltrosReserva" class="btn-secundario-sm">Ver todas</button>
+            </div>
+          </div>
+
+          <div id="listaReservasAdmin" class="reservas-lista-admin">
+            <p class="texto-cargando">Cargando reservas...</p>
+          </div>
+        </div>
+
+        <!-- PESTAÑA CARTA (ABM DE PLATOS) -->
+        <div id="tabCarta" class="tab-contenido" hidden>
+          
+          <!-- Banner de migración inicial (se muestra solo si la tabla platos está vacía) -->
+          <div id="bannerMigracion" class="banner-migracion" hidden>
+            <div>
+              <h3>La base de datos de platos está vacía</h3>
+              <p>Podés importar automáticamente todos los platos y precios que ya armaste en tu carta inicial.</p>
+            </div>
+            <button id="btnImportarCarta" class="btn-admin-principal">Importar Carta Inicial</button>
+          </div>
+
+          <div class="carta-admin-grid">
+            <!-- Formulario Crear / Editar Plato -->
+            <div class="admin-card">
+              <h2 id="tituloFormPlato">Agregar Nuevo Plato</h2>
+              <form id="formPlato" class="admin-form">
+                <input type="hidden" id="platoId">
+                <input type="hidden" id="platoImgActual">
+
+                <div class="campo-grupo">
+                  <label for="platoCategoria">Categoría *</label>
+                  <select id="platoCategoria" required></select>
+                </div>
+
+                <div class="campo-grupo">
+                  <label for="platoSubtitulo">Subcategoría (opcional)</label>
+                  <input type="text" id="platoSubtitulo" placeholder="Ej: Personales, Para Compartir, Salsas, Cervezas...">
+                </div>
+
+                <div class="campo-grupo">
+                  <label for="platoNombre">Nombre del plato *</label>
+                  <input type="text" id="platoNombre" required placeholder="Ej: Milanesa a Caballo">
+                </div>
+
+                <div class="campo-grupo">
+                  <label for="platoPrecio">Precio *</label>
+                  <input type="text" id="platoPrecio" required placeholder="Ej: $ 23.500">
+                </div>
+
+                <div class="campo-grupo">
+                  <label for="platoDescripcion">Descripción *</label>
+                  <textarea id="platoDescripcion" rows="2" required placeholder="Ingredientes o guarnición incluida..."></textarea>
+                </div>
+
+                <div class="campo-grupo">
+                  <label for="platoDestacado">Etiqueta Truco (opcional)</label>
+                  <input type="text" id="platoDestacado" placeholder="Ej: ★ Ancho de Espadas">
+                </div>
+
+                <div class="campo-grupo">
+                  <label for="platoFoto">Foto del plato (opcional)</label>
+                  <input type="file" id="platoFoto" accept="image/*">
+                  <small class="ayuda-campo">Se optimiza automáticamente al subirla.</small>
+                </div>
+
+                <label class="checkbox-linea">
+                  <input type="checkbox" id="platoDisponible" checked>
+                  <span>Disponible en la carta pública</span>
+                </label>
+
+                <div class="form-plato-botones">
+                  <button type="submit" id="btnGuardarPlato" class="btn-admin-principal">Guardar Plato</button>
+                  <button type="button" id="btnCancelarEdicion" class="btn-secundario-sm" hidden>Cancelar edición</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Listado de Platos Cargados -->
+            <div class="admin-card">
+              <div class="lista-platos-header">
+                <h2>Platos en Carta (<span id="totalPlatosCount">0</span>)</h2>
+                <div class="filtros-platos-admin">
+                  <input type="text" id="buscadorPlatosAdmin" placeholder="Buscar plato...">
+                  <select id="filtroCategoriaAdmin">
+                    <option value="todos">Todas las categorías</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="listaPlatosAdmin" class="lista-platos-admin">
+                <p class="texto-cargando">Cargando platos...</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- SDK de Supabase + Scripts locales -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/datos-carta.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -300,3 +300,63 @@
     height: 88px;
   }
 }
+/* =========================================
+   BORDE DECORATIVO CON LAS 40 CARTAS DEL TRUCO
+   ========================================= */
+.pagina-carta {
+  position: relative;
+  overflow-x: hidden;
+}
+
+.pagina-carta .contenedor {
+  max-width: 1060px; /* Deja aire suficiente a ambos lados para las tiras */
+}
+
+.pagina-carta::before,
+.pagina-carta::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  width: 78px;
+  background-image: url('../img/borde-cartas.png'); /* Cambiá a .jpg si tu archivo es jpg */
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  background-position: top center;
+  mix-blend-mode: multiply; /* Hace transparente cualquier fondo blanco sobre el papel crema */
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.pagina-carta::before {
+  left: 24px;
+}
+
+.pagina-carta::after {
+  right: 24px;
+}
+
+/* Ajuste en pantallas de notebook medianas */
+@media (max-width: 1320px) {
+  .pagina-carta::before,
+  .pagina-carta::after {
+    width: 56px;
+    opacity: 0.78;
+  }
+
+  .pagina-carta::before {
+    left: 10px;
+  }
+
+  .pagina-carta::after {
+    right: 10px;
+  }
+}
+
+/* Se oculta en tablets y celulares para no encimarse con los platos */
+@media (max-width: 1160px) {
+  .pagina-carta::before,
+  .pagina-carta::after {
+    display: none;
+  }
+}
