@@ -1,0 +1,226 @@
+/* =========================================
+   VARIABLES Y PALETA "MESA DE BAR"
+   ========================================= */
+:root {
+  --verde-pano: #1b3b2b;
+  --verde-oscuro: #12281d;
+  --crema-papel: #f4ede1;
+  --crema-claro: #faf6ef;
+  --borravino: #7c1d24;
+  --borravino-hover: #5e141a;
+  --dorado: #c59b43;
+  --nogal: #2c1e16;
+  --nogal-suave: #5a4638;
+
+  --fuente-titulo: 'Playfair Display', Georgia, serif;
+  --fuente-texto: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --fuente-mano: 'Caveat', cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fuente-texto);
+  color: var(--nogal);
+  background-color: var(--crema-papel);
+  background-image: radial-gradient(rgba(44, 30, 22, 0.04) 1px, transparent 0);
+  background-size: 16px 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+.contenedor {
+  width: 90%;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   BARRA DE NAVEGACIÓN (HEADER)
+   ========================================= */
+.navbar {
+  background-color: var(--verde-pano);
+  border-bottom: 2px solid var(--dorado);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-contenido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 76px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--crema-claro);
+}
+
+.logo-icono {
+  width: 28px;
+  height: 28px;
+  color: var(--dorado);
+  flex-shrink: 0;
+}
+
+.logo-texto {
+  font-family: var(--fuente-titulo);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--crema-papel);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.activo {
+  color: var(--dorado);
+}
+
+.btn-primario {
+  background-color: var(--borravino);
+  color: var(--crema-claro) !important;
+  padding: 10px 20px;
+  border-radius: 4px;
+  border: 1px solid var(--dorado);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem !important;
+  letter-spacing: 1px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primario:hover {
+  background-color: var(--borravino-hover);
+  transform: translateY(-1px);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--dorado);
+  color: var(--crema-claro);
+  font-size: 1.4rem;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+main {
+  flex: 1;
+}
+
+/* =========================================
+   PIE DE PÁGINA (FOOTER)
+   ========================================= */
+.footer {
+  background-color: var(--verde-oscuro);
+  color: var(--crema-papel);
+  border-top: 3px solid var(--dorado);
+  padding: 40px 0 24px;
+  margin-top: auto;
+}
+
+.footer-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(197, 155, 67, 0.25);
+}
+
+.footer-marca p {
+  font-size: 0.9rem;
+  color: rgba(244, 237, 225, 0.75);
+  margin-top: 6px;
+}
+
+.footer-palos {
+  font-size: 1.3rem;
+  letter-spacing: 12px;
+  color: var(--dorado);
+}
+
+.footer-copy {
+  text-align: center;
+  padding-top: 20px;
+  font-size: 0.85rem;
+  color: rgba(244, 237, 225, 0.6);
+}
+
+/* =========================================
+   ADAPTACIÓN A CELULARES (RESPONSIVE)
+   ========================================= */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    background-color: var(--verde-oscuro);
+    flex-direction: column;
+    padding: 24px 0;
+    gap: 20px;
+    border-bottom: 2px solid var(--dorado);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .nav-links.abierto {
+    display: flex;
+  }
+
+  .footer-grid {
+    flex-direction: column;
+    text-align: center;
+  }
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosotros — Falta Envido</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos separados -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/nosotros.css">
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN (IDÉNTICA AL RESTO DEL SITIO) -->
+  <header class="navbar">
+    <div class="contenedor navbar-contenido">
+      
+      <a href="index.html" class="logo">
+        <!-- Ícono minimalista de Espada -->
+        <svg class="logo-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L14 14H10L12 2Z" fill="currentColor"/>
+          <path d="M7 15H17"/>
+          <path d="M12 15V21"/>
+          <circle cx="12" cy="21" r="1.2" fill="currentColor"/>
+        </svg>
+        <span class="logo-texto">Falta Envido</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="activo">Inicio</a></li>
+          <li><a href="carta.html">La Carta</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="#tanteador" class="btn-primario">Quiero Mesa</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="pagina-nosotros">
+    <div class="contenedor">
+
+      <!-- Encabezado estilo Bodegón -->
+      <section class="nosotros-header">
+        <span class="nosotros-epigrafe">La Primera Mano • Desde el Barrio</span>
+        <div class="ornamento-linea">
+          <span></span>
+          <i class="ornamento-rombo">◆</i>
+          <span></span>
+        </div>
+        <h1 class="nosotros-titulo">Nuestra Historia</h1>
+        <div class="ornamento-linea">
+          <span></span>
+          <i class="ornamento-rombo">✦</i>
+          <span></span>
+        </div>
+        <p class="nosotros-intro">Donde el ruido de los sifones, el aroma a brasas y un buen mazo de cartas españolas siempre tienen mesa reservada.</p>
+      </section>
+
+      <!-- Bloque 1: Relato + Foto enmarcada -->
+      <section class="historia-grid">
+        <div class="historia-marco">
+          <div class="cinta-foto"></div>
+          <img src="img/salon-bodegon.jpg" alt="Salón clásico de Falta Envido" onerror="this.src='img/mesa-hero.jfif'">
+          <span class="pie-foto">Mesa 4 — Donde se definen las mejores partidas.</span>
+        </div>
+
+        <div class="historia-texto">
+          <h2>Un bodegón como los de antes</h2>
+          <p>
+            <strong>Falta Envido</strong> nació de una idea simple: recuperar la mística de los viejos bodegones porteños, esos lugares donde nadie mira el reloj y las fuentes llegan humeantes al centro de la mesa.
+          </p>
+          <p>
+            Crecimos entre sobremesas largas, milanesas que desbordan el plato, vermú tirado con rodaja de naranja y partidas eternas de truco anotadas en servilletas de papel. Acá no hay vueltas raras ni porciones chicas: hay cocina honesta, fuego de quebracho y recetas heredadas que se respetan a rajatabla.
+          </p>
+          <blockquote class="cita-bodegon">
+            “En la mesa y en el truco se conoce a la gente: se juega de frente, se comparte lo que hay y nunca se deja el vaso vacío.”
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- Bloque 2: Los 3 Pilares (Guiño al Truco) -->
+      <section class="pilares-seccion">
+        <div class="pilares-header">
+          <h2>Las Tres Reglas de la Casa</h2>
+          <span>Cómo jugamos cada servicio</span>
+        </div>
+
+        <div class="pilares-grid">
+          <article class="pilar-card">
+            <span class="pilar-numero">01 • El Ancho</span>
+            <h3>Producto sin Verso</h3>
+            <p>Cortes seleccionados a las brasas, pastas amasadas todos los días y verduras frescas de estación. La calidad de la materia prima es nuestra carta más alta.</p>
+          </article>
+
+          <article class="pilar-card">
+            <span class="pilar-numero">02 • En Equipo</span>
+            <h3>Porciones Generosas</h3>
+            <p>Nuestros platos están pensados para poner en el medio y compartir. Si venís con hambre, acá nadie se va al mazo antes de tiempo.</p>
+          </article>
+
+          <article class="pilar-card">
+            <span class="pilar-numero">03 • La Sobremesa</span>
+            <h3>Sin Apuro</h3>
+            <p>Arrancás con una provoleta y un vermú con sifón, seguís con un buen corte o una milanga, y cerrás con flan mixto. Pedí el mazo en la barra cuando quieras.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bloque 3: Llamado a la acción -->
+      <section class="nosotros-cta">
+        <h2>¿Nos vemos en la próxima mano?</h2>
+        <p>Chusmeá los platos del día o asegurate tu lugar antes de que se llene el salón.</p>
+        <div class="nosotros-cta-botones">
+          <a href="carta.html" class="btn-secundario">Ver La Carta</a>
+          <a href="https://wa.me/5491112345678" target="_blank" class="btn-primario-grande">Reservar Mesa</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA (IDÉNTICO AL RESTO DEL SITIO) -->
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer-grid">
+        <div class="footer-marca">
+          <span class="logo-texto">Falta Envido</span>
+          <p>Bodegón de Barrio • Defensa 1000, San Telmo.</p>
+        </div>
+        <div class="footer-palos" aria-hidden="true">⚔️ 🏆 🪙 🪵</div>
+      </div>
+      <p class="footer-copy">&copy; 2026 Falta Envido — Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Menú hamburguesa para celular -->
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('abierto');
+      });
+    }
+  </script>
+
+</body>
+</html>

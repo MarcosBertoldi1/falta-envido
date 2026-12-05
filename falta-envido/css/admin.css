@@ -1,0 +1,400 @@
+.pagina-admin {
+  padding: 45px 0 80px;
+}
+
+.admin-nav-acciones {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.link-volver {
+  color: var(--dorado);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Login */
+.login-box {
+  max-width: 440px;
+  margin: 40px auto;
+  background-color: #fbf7ee;
+  border: 1.5px solid #bfa78a;
+  outline: 1px solid #dfd0b8;
+  outline-offset: -6px;
+  padding: 36px 30px;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(44, 30, 22, 0.1);
+}
+
+.admin-epigrafe {
+  font-family: var(--fuente-mano);
+  font-size: 1.5rem;
+  color: var(--borravino);
+}
+
+.login-box h1 {
+  font-family: var(--fuente-titulo);
+  font-size: 2rem;
+  color: var(--verde-pano);
+  margin-bottom: 8px;
+}
+
+.login-box p {
+  font-size: 0.92rem;
+  color: var(--nogal-suave);
+  margin-bottom: 22px;
+}
+
+/* Formularios generales */
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.campo-grupo label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--nogal);
+}
+
+.campo-grupo input,
+.campo-grupo select,
+.campo-grupo textarea {
+  padding: 10px 12px;
+  background-color: var(--crema-claro);
+  border: 1px solid #bfa78a;
+  border-radius: 3px;
+  font-family: var(--fuente-texto);
+  font-size: 0.93rem;
+  color: var(--nogal);
+}
+
+.ayuda-campo {
+  font-size: 0.78rem;
+  color: var(--nogal-suave);
+}
+
+.checkbox-linea {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mensaje-error {
+  color: var(--borravino);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.btn-admin-principal {
+  padding: 12px 20px;
+  background-color: var(--verde-pano);
+  color: var(--crema-claro);
+  border: 1.5px solid var(--dorado);
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-admin-principal:hover {
+  background-color: var(--verde-oscuro);
+}
+
+.btn-secundario-sm {
+  padding: 8px 14px;
+  background-color: var(--crema-claro);
+  border: 1px solid #bfa78a;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Pestañas */
+.admin-tabs {
+  display: flex;
+  gap: 12px;
+  border-bottom: 2px solid #cbb699;
+  padding-bottom: 14px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  padding: 10px 20px;
+  background-color: var(--crema-claro);
+  border: 1px solid #bfa78a;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--nogal);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab-btn.activo {
+  background-color: var(--verde-pano);
+  color: var(--crema-claro);
+  border-color: var(--verde-pano);
+}
+
+.badge-contador {
+  background-color: var(--borravino);
+  color: var(--crema-claro);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+}
+
+/* Reservas */
+.panel-barra-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.panel-barra-superior h2 {
+  font-family: var(--fuente-titulo);
+  color: var(--nogal);
+}
+
+.filtros-reservas {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filtros-reservas input,
+.filtros-reservas select {
+  padding: 8px 12px;
+  border: 1px solid #bfa78a;
+  border-radius: 4px;
+  background-color: var(--crema-claro);
+}
+
+.reservas-lista-admin {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 18px;
+}
+
+.reserva-item-card {
+  background-color: #fbf7ee;
+  border: 1.5px solid #bfa78a;
+  border-radius: 4px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reserva-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dotted #cbb699;
+  padding-bottom: 8px;
+}
+
+.reserva-item-top h3 {
+  font-family: var(--fuente-titulo);
+  font-size: 1.2rem;
+  color: var(--nogal);
+}
+
+.estado-pill {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.estado-Pendiente { background-color: #fff3cd; color: #856404; }
+.estado-Confirmada { background-color: #d4edda; color: #155724; }
+.estado-Cancelada { background-color: #f8d7da; color: #721c24; }
+
+.reserva-datos p {
+  font-size: 0.9rem;
+  color: var(--nogal-suave);
+  margin-bottom: 4px;
+}
+
+.reserva-acciones {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #e6dac6;
+}
+
+.btn-estado {
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 3px;
+  border: 1px solid #bfa78a;
+  background-color: var(--crema-claro);
+  cursor: pointer;
+}
+
+.btn-estado.confirmar { background-color: var(--verde-pano); color: #fff; border-color: var(--verde-pano); }
+.btn-estado.cancelar { color: var(--borravino); border-color: var(--borravino); }
+.btn-estado.wa { background-color: #25d366; color: #fff; border-color: #1ebe5d; }
+
+/* Carta Admin */
+.banner-migracion {
+  background-color: #eef5f0;
+  border: 1.5px dashed var(--verde-pano);
+  padding: 20px 24px;
+  border-radius: 4px;
+  margin-bottom: 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.carta-admin-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.admin-card {
+  background-color: #fbf7ee;
+  border: 1.5px solid #bfa78a;
+  padding: 24px;
+  border-radius: 4px;
+}
+
+.admin-card h2 {
+  font-family: var(--fuente-titulo);
+  font-size: 1.45rem;
+  color: var(--verde-pano);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px dotted #cbb699;
+}
+
+.form-plato-botones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lista-platos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.lista-platos-header h2 {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.filtros-platos-admin {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filtros-platos-admin input,
+.filtros-platos-admin select {
+  padding: 7px 10px;
+  border: 1px solid #bfa78a;
+  border-radius: 3px;
+  background-color: var(--crema-claro);
+  font-size: 0.88rem;
+}
+
+.lista-platos-admin {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 750px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.plato-admin-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  background-color: var(--crema-claro);
+  border: 1px solid #d8c8af;
+  border-radius: 4px;
+}
+
+.plato-admin-row.pausado {
+  opacity: 0.55;
+}
+
+.plato-admin-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.plato-admin-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 1px solid #cbb699;
+  flex-shrink: 0;
+}
+
+.plato-admin-info h4 {
+  font-family: var(--fuente-titulo);
+  font-size: 1.05rem;
+  color: var(--nogal);
+}
+
+.plato-admin-meta {
+  font-size: 0.82rem;
+  color: var(--nogal-suave);
+}
+
+.plato-admin-acciones {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 920px) {
+  .carta-admin-grid {
+    grid-template-columns: 1fr;
+  }
+}

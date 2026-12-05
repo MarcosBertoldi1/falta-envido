@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservas — Falta Envido</title>
+
+  <!-- Tipografías de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos separados -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/reservas.css">
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN (IDÉNTICA AL RESTO DEL SITIO) -->
+  <header class="navbar">
+    <div class="contenedor navbar-contenido">
+      
+      <a href="index.html" class="logo">
+        <svg class="logo-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L14 14H10L12 2Z" fill="currentColor"/>
+          <path d="M7 15H17"/>
+          <path d="M12 15V21"/>
+          <circle cx="12" cy="21" r="1.2" fill="currentColor"/>
+        </svg>
+        <span class="logo-texto">Falta Envido</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="carta.html">La Carta</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="reservas.html" class="btn-primario activo">Quiero Mesa</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="pagina-reservas">
+    <div class="contenedor">
+
+      <!-- Encabezado estilo Bodegón -->
+      <section class="reservas-header">
+        <span class="reservas-epigrafe">Cantar Mesa • Asegurá tu lugar</span>
+        <div class="ornamento-linea">
+          <span></span>
+          <i class="ornamento-rombo">◆</i>
+          <span></span>
+        </div>
+        <h1 class="reservas-titulo">Reservá tu Mesa</h1>
+        <div class="ornamento-linea">
+          <span></span>
+          <i class="ornamento-rombo">✦</i>
+          <span></span>
+        </div>
+        <p class="reservas-intro">Completá el talonario de la casa y te confirmamos al instante por WhatsApp. Para grupos de más de 10 personas, avisanos con anticipación.</p>
+      </section>
+
+      <!-- Grilla Principal: Formulario + Información y Mapa -->
+      <div class="reservas-grid">
+
+        <!-- COLUMNA IZQUIERDA: TALONARIO DE RESERVA -->
+        <section class="talonario-card">
+          <div class="talonario-encabezado">
+            <span class="talonario-numero">TALONARIO N° 04</span>
+            <h2>Datos de la Partida</h2>
+          </div>
+
+          <form id="formReserva" class="form-reserva" novalidate>
+            <div class="campo-grupo">
+              <label for="nombre">Nombre y Apellido *</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej: Carlos Gardel" required>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="telefono">Teléfono / WhatsApp (opcional)</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="Ej: 11 2345 6789">
+            </div>
+
+            <div class="campos-dobles">
+              <div class="campo-grupo">
+                <label for="fecha">Fecha *</label>
+                <input type="date" id="fecha" name="fecha" required>
+              </div>
+
+              <div class="campo-grupo">
+                <label for="comensales">Cantidad de Comensales *</label>
+                <select id="comensales" name="comensales" required>
+                  <option value="2 personas">2 personas (Mano a mano)</option>
+                  <option value="3 personas">3 personas (Gallo)</option>
+                  <option value="4 personas" selected>4 personas (Dos contra dos)</option>
+                  <option value="5 personas">5 personas</option>
+                  <option value="6 personas">6 personas (Pica-pica)</option>
+                  <option value="8 personas">8 personas</option>
+                  <option value="10 o más personas">10 o más personas (Mesa larga)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Aviso dinámico para días cerrados o turnos -->
+            <div id="avisoDia" class="aviso-dia" role="alert" hidden></div>
+
+            <div class="campos-dobles">
+              <div class="campo-grupo">
+                <label for="turno">Turno *</label>
+                <select id="turno" name="turno" required>
+                  <option value="Mediodía">Mediodía (12:00 a 16:00 hs)</option>
+                  <option value="Noche">Noche (20:00 a 00:00 hs)</option>
+                </select>
+              </div>
+
+              <div class="campo-grupo">
+                <label for="horario">Horario estimado *</label>
+                <select id="horario" name="horario" required>
+                  <!-- Se completa dinámicamente según el turno -->
+                </select>
+              </div>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="ubicacionMesa">Preferencia de Mesa</label>
+              <select id="ubicacionMesa" name="ubicacionMesa">
+                <option value="Salón Principal">Salón Principal (Cerca de la barra)</option>
+                <option value="Rincón Truquero">Rincón Truquero (Con mazo incluido)</option>
+                <option value="Vereda / Patio">Vereda / Patio</option>
+                <option value="Indistinto">Indistinto — Donde haya lugar</option>
+              </select>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="notas">Comentarios o pedidos especiales (opcional)</label>
+              <textarea id="notas" name="notas" rows="3" placeholder="Ej: Cumpleaños, silla para bebé, opción sin TACC, traemos nuestro mazo..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-enviar-reserva">
+              Cantar Mesa por WhatsApp ➔
+            </button>
+          </form>
+
+          <!-- Confirmación visual tras enviar -->
+          <div id="resumenReserva" class="resumen-reserva" hidden>
+            <h3>¡Primera mano cantada!</h3>
+            <p>Abrimos WhatsApp con el detalle de tu reserva listo para enviar. Si no se abrió automáticamente, tocá el botón de abajo:</p>
+            <div id="detalleResumen" class="detalle-resumen"></div>
+            <a id="linkDirectoWa" href="#" target="_blank" class="btn-wa-respaldo">Abrir WhatsApp ahora</a>
+          </div>
+        </section>
+
+        <!-- COLUMNA DERECHA: DATOS DEL BODEGÓN Y MAPA -->
+        <aside class="info-bodegon-col">
+          <div class="info-card">
+            <h3>Horarios de Atención</h3>
+            <ul class="lista-horarios">
+              <li>
+                <span>Martes a Sábados</span>
+                <strong>12:00 – 16:00 / 20:00 – 00:00</strong>
+              </li>
+              <li>
+                <span>Domingos</span>
+                <strong>12:00 – 17:00 hs</strong>
+              </li>
+              <li class="dia-cerrado">
+                <span>Lunes</span>
+                <strong>Cerrado (Descanso del personal)</strong>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Reglas de la Reserva</h3>
+            <ul class="lista-reglas">
+              <li>Tolerancia de espera: <strong>15 minutos</strong> pasado el horario reservado.</li>
+              <li>Pedí tu <strong>mazo de cartas españolas</strong> sin cargo en la barra presentando tu reserva.</li>
+              <li>¿Preferís llamar por teléfono? Comunicate al <strong>+54 9 11 1234 5678</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="info-card mapa-card">
+            <h3>¿Dónde estamos?</h3>
+            <p class="direccion-texto">Defensa 1000, San Telmo, CABA</p>
+            <div class="mapa-contenedor">
+              <iframe
+                title="Ubicación de Falta Envido en San Telmo"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-58.3765%2C-34.6225%2C-58.3685%2C-34.6175&layer=mapnik&marker=-34.6200%2C-58.3725"
+                loading="lazy">
+              </iframe>
+            </div>
+            <a href="https://maps.google.com/?q=Defensa+1000,+San+Telmo,+CABA" target="_blank" class="link-mapa">
+              Abrir en Google Maps ➔
+            </a>
+          </div>
+        </aside>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA (IDÉNTICO AL RESTO DEL SITIO) -->
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer-grid">
+        <div class="footer-marca">
+          <span class="logo-texto">Falta Envido</span>
+          <p>Bodegón de Barrio • Defensa 1000, San Telmo.</p>
+        </div>
+        <div class="footer-palos" aria-hidden="true">⚔️ 🏆 🪙 🪵</div>
+      </div>
+      <p class="footer-copy">&copy; 2026 Falta Envido — Todos los derechos reservados.</p>
+    </div>
+  </footer>
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/global.js"></script>
+  <script src="js/reservas.js"></script>
+</body>
+</html>
