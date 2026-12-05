@@ -67,7 +67,7 @@ img {
   border-bottom: 2px solid var(--dorado);
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1000;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
@@ -140,6 +140,8 @@ img {
 
 .menu-toggle {
   display: none;
+  position: relative;
+  z-index: 1001;
   background: none;
   border: 1px solid var(--dorado);
   color: var(--crema-claro);
@@ -207,6 +209,7 @@ main {
     top: 76px;
     left: 0;
     width: 100%;
+    z-index: 1000;
     background-color: var(--verde-oscuro);
     flex-direction: column;
     padding: 24px 0;

@@ -113,10 +113,23 @@ async function renderizarCarta() {
     </section>
   `).join("");
 
+<<<<<<< HEAD
   const filtroActivo = document.querySelector(".filtro-btn.activo")?.dataset.categoria || "todos";
   aplicarFiltroCategoria(filtroActivo);
 }
 
+=======
+
+  const filtroActivo = document.querySelector(".filtro-btn.activo")?.dataset.categoria || "todos";
+  aplicarFiltroCategoria(filtroActivo);
+
+  requestAnimationFrame(() => {
+    document.querySelector(".pagina-carta")?.classList.add("bordes-activos");
+  });
+}
+
+
+>>>>>>> 1d9032f (aCTUALIZACION PAGINA Y VISTA)
 function aplicarFiltroCategoria(categoria) {
   document.querySelectorAll(".categoria-bloque").forEach(bloque => {
     bloque.style.display = (categoria === "todos" || bloque.dataset.bloque === categoria) ? "block" : "none";

@@ -35,15 +35,16 @@
 
       <nav>
         <ul class="nav-links" id="navLinks">
-          <li><a href="index.html" class="activo">Inicio</a></li>
+          <li><a href="index.html">Inicio</a></li>
           <li><a href="carta.html">La Carta</a></li>
-          <li><a href="nosotros.html">Nosotros</a></li>
-          <li><a href="#tanteador" class="btn-primario">Quiero Mesa</a></li>
+          <li><a href="nosotros.html" class="activo">Nosotros</a></li>
+          <li><a href="reservas.html" class="btn-primario">Quiero Mesa</a></li>
         </ul>
       </nav>
 
     </div>
   </header>
+
   <!-- CONTENIDO PRINCIPAL -->
   <main class="pagina-nosotros">
     <div class="contenedor">
@@ -134,7 +135,7 @@
       <div class="footer-grid">
         <div class="footer-marca">
           <span class="logo-texto">Falta Envido</span>
-          <p>Bodegón de Barrio • Defensa 1000, San Telmo.</p>
+          <p>Bodegón de Barrio • Bonifacio 602, Caballito.</p>
         </div>
         <div class="footer-palos" aria-hidden="true">⚔️ 🏆 🪙 🪵</div>
       </div>
@@ -144,8 +145,8 @@
 
   <!-- Menú hamburguesa para celular -->
   <script>
-    const menuToggle = document.getElementById('menu-toggle');
-    const navLinks = document.getElementById('nav-links');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
     if (menuToggle && navLinks) {
       menuToggle.addEventListener('click', () => {
         navLinks.classList.toggle('abierto');

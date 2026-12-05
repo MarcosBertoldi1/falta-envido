@@ -46,6 +46,49 @@
   margin-bottom: 22px;
 }
 
+/* Ocultar el ojito automático de Microsoft Edge para que no se duplique */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
+/* Ubicar tu botón ojito adentro del campo de contraseña */
+.password-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding: 10px 42px 10px 12px;
+  background-color: var(--crema-claro);
+  border: 1px solid #bfa78a;
+  border-radius: 3px;
+  font-family: var(--fuente-texto);
+  font-size: 0.93rem;
+  color: var(--nogal);
+  box-sizing: border-box;
+}
+
+.password-wrapper .btn-ojito {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: auto;
+  padding: 4px;
+  margin: 0;
+  background: transparent;
+  border: none;
+  color: #5a5248;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* Formularios generales */
 .admin-form {
   display: flex;
@@ -393,8 +436,223 @@
   flex-shrink: 0;
 }
 
+/* =========================================
+   RESPONSIVE TABLETS Y CELULARES
+   ========================================= */
 @media (max-width: 920px) {
   .carta-admin-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .pagina-admin {
+    padding: 24px 0 60px;
+  }
+
+  /* Barra superior compacta sin desbordes */
+  .navbar {
+    padding: 10px 0;
+  }
+
+  .navbar-contenido {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .navbar .logo {
+    font-size: 0.85rem !important;
+    letter-spacing: 0.5px !important;
+    gap: 6px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .admin-nav-acciones {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .link-volver {
+    font-size: 0.78rem;
+  }
+
+  .admin-nav-acciones button,
+  #btnLogout {
+    font-size: 0.72rem;
+    padding: 6px 10px;
+  }
+
+  /* Contenedor principal y tarjetas ajustadas al móvil */
+  .pagina-admin .contenedor {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 12px;
+    padding-right: 12px;
+    box-sizing: border-box;
+  }
+
+  .login-box {
+    margin: 16px auto;
+    padding: 24px 18px;
+  }
+
+  .admin-tabs {
+    gap: 8px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 9px 8px;
+    font-size: 0.84rem;
+  }
+
+  .reservas-lista-admin {
+    grid-template-columns: 1fr;
+  }
+
+  /* Evitar que la grilla y las tarjetas se pasen del ancho del celular */
+  .carta-admin-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    width: 100%;
+  }
+
+  .admin-card {
+    padding: 14px 12px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .admin-card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+  }
+
+  /* Campos del formulario más compactos (incluye el botón de foto) */
+  .admin-form {
+    gap: 11px;
+  }
+
+  .campo-grupo {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .campo-grupo label {
+    font-size: 0.82rem;
+  }
+
+  .campo-grupo input,
+  .campo-grupo select,
+  .campo-grupo textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+    box-sizing: border-box;
+  }
+
+  .campo-grupo input[type="file"] {
+    font-size: 0.8rem;
+    padding: 6px;
+    overflow: hidden;
+  }
+
+  .btn-admin-principal {
+    padding: 10px 14px;
+    font-size: 0.8rem;
+  }
+
+  /* Buscador y filtro de Platos en Carta */
+  .lista-platos-header {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .filtros-platos-admin,
+  .filtros-platos-admin input,
+  .filtros-platos-admin select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-size: 0.85rem;
+    box-sizing: border-box;
+  }
+
+  .lista-platos-admin {
+    padding-right: 0;
+    gap: 10px;
+  }
+
+  /* Cada plato: foto + descripción arriba, botones Ocultar/Editar/Borrar abajo */
+  .plato-admin-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .plato-admin-info {
+    width: 100%;
+    min-width: 0;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .plato-admin-info > div {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .plato-admin-thumb {
+    width: 48px;
+    height: 48px;
+  }
+
+  .plato-admin-info h4 {
+    font-size: 0.96rem;
+  }
+
+  .plato-admin-meta {
+    font-size: 0.78rem;
+  }
+
+  .plato-admin-acciones {
+    width: 100%;
+    display: flex;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid #e6dac6;
+  }
+
+  .plato-admin-acciones button {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 4px;
+    font-size: 0.76rem;
+    text-align: center;
   }
 }

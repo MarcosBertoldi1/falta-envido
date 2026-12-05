@@ -360,3 +360,16 @@ async function importarCartaInicial() {
 
   await cargarPlatos();
 }
+const btnTogglePassword = document.getElementById("togglePassword");
+if (btnTogglePassword) {
+  btnTogglePassword.addEventListener("click", () => {
+    const inputPass = btnTogglePassword.parentElement.querySelector("input");
+    const ojoAbierto = document.getElementById("iconoOjoAbierto");
+    const ojoCerrado = document.getElementById("iconoOjoCerrado");
+
+    const esPassword = inputPass.type === "password";
+    inputPass.type = esPassword ? "text" : "password";
+    ojoAbierto.style.display = esPassword ? "none" : "block";
+    ojoCerrado.style.display = esPassword ? "block" : "none";
+  });
+}
